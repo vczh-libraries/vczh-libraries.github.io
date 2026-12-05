@@ -1035,7 +1035,7 @@
               },
               {
                 "kind": "Program",
-                "code": "class Expr\n{\n}\n\nclass NumExpr : Expr\n{\n    var value : token;\n}\n\nenum UnaryOp\n{\n    Positive,\n    Negative,\n}\n\nclass Unary : Expr\n{\n    var op : UnaryOp;\n    var operand : Expr;\n}\n\nenum BinaryOp\n{\n    Add,\n    Minus,\n    Multiply,\n    Divid,\n}\n\nclass Binary : Expr\n{\n    var op : BinaryOp;\n    var left : Expr;\n    var right : Expr;\n}",
+                "code": "class Expr\n{\n}\n\nclass NumExpr : Expr\n{\n    var value : token;\n}\n\nclass StringExpr : Expr\n{\n    var value : token;\n}\n\nenum UnaryOp\n{\n    Positive,\n    Negative,\n}\n\nclass Unary : Expr\n{\n    var op : UnaryOp;\n    var operand : Expr;\n}\n\nenum BinaryOp\n{\n    Add,\n    Minus,\n    Multiply,\n    Divid,\n}\n\nclass Binary : Expr\n{\n    var op : BinaryOp;\n    var left : Expr;\n    var right : Expr;\n}",
                 "language": "AST"
               },
               {
@@ -1044,7 +1044,7 @@
               },
               {
                 "kind": "Program",
-                "code": "ADD:/+\nSUB:-\nMUL:/*\nDIV://\nOPEN_BRACE:/(\nCLOSE_BRACE:/)\nNUM:/d+(./d+)?\ndiscard SPACE:/s+",
+                "code": "ADD:/+\nSUB:-\nMUL:/*\nDIV://\nOPEN_BRACE:/(\nCLOSE_BRACE:/)\nNUM:/d+(./d+)?\ndiscard SPACE:/s+\nbegin STRING:R\"(?[^(]*)/(\nend STRING:/)(<$0>)\"\ndiscard begin COMMENT:///*\ndiscard end COMMENT:/*//",
                 "language": "LEXER"
               },
               {
@@ -1053,8 +1053,63 @@
               },
               {
                 "kind": "Program",
-                "code": "Exp0\n  ::= NUM:value as NumExpr\n  ::= \"(\" !Exp \")\"\n  ;\n\nExp1\n  ::= !Exp0\n  ::= \"+\" Exp1:operand as Unary {op = Positive}\n  ::= \"-\" Exp1:operand as Unary {op = Negative}\n  ;\n\nExp2\n  ::= !Exp1\n  ::= Exp2:left \"*\" Exp1:right as Binary {op = Multiply}\n  ::= Exp2:left \"/\" Exp1:right as Binary {op = Divid}\n  ;\n\n@parser Exp\n  ::= !Exp2\n  ::= Exp3:left \"+\" Exp2:right as Binary {op = Add}\n  ::= Exp3:left \"-\" Exp2:right as Binary {op = Minus}\n  ;",
+                "code": "Exp0\n  ::= NUM:value as NumExpr\n  ::= STRING:value as StringExpr\n  ::= \"(\" !Exp \")\"\n  ;\n\nExp1\n  ::= !Exp0\n  ::= \"+\" Exp1:operand as Unary {op = Positive}\n  ::= \"-\" Exp1:operand as Unary {op = Negative}\n  ;\n\nExp2\n  ::= !Exp1\n  ::= Exp2:left \"*\" Exp1:right as Binary {op = Multiply}\n  ::= Exp2:left \"/\" Exp1:right as Binary {op = Divid}\n  ;\n\n@parser Exp\n  ::= !Exp2\n  ::= Exp:left \"+\" Exp2:right as Binary {op = Add}\n  ::= Exp:left \"-\" Exp2:right as Binary {op = Minus}\n  ;",
                 "language": "SYNTAX"
+              }
+            ]
+          },
+          {
+            "kind": "Paragraph",
+            "content": [
+              {
+                "kind": "Text",
+                "text": "\n                In "
+              },
+              {
+                "kind": "Name",
+                "text": "2 /*skip*/ * R\"tag(a)other\"/*kept*/)tag\""
+              },
+              {
+                "kind": "Text",
+                "text": ", the parser sees a number, a multiplication sign and a string.\n                The right operand is a "
+              },
+              {
+                "kind": "Name",
+                "text": "StringExpr"
+              },
+              {
+                "kind": "Text",
+                "text": " whose "
+              },
+              {
+                "kind": "Name",
+                "text": "value"
+              },
+              {
+                "kind": "Text",
+                "text": " contains "
+              },
+              {
+                "kind": "Name",
+                "text": "R\"tag(a)other\"/*kept*/)tag\""
+              },
+              {
+                "kind": "Text",
+                "text": ", including the comment text inside the string.\n                See "
+              },
+              {
+                "kind": "PageLink",
+                "href": "/vlppparser2/lexer.html#Extended-Tokens",
+                "content": [
+                  {
+                    "kind": "Text",
+                    "text": "Extended Tokens"
+                  }
+                ]
+              },
+              {
+                "kind": "Text",
+                "text": " for the lexer declarations.\n            "
               }
             ]
           }

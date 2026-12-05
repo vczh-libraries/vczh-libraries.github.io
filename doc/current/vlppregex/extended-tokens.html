@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8"/>
+<title>Extended Lexer Tokens -- GPU Accelerated C++ User Interface (vczh)</title>
+<link rel="shortcut icon" href="/doc/current/favicon.ico" />
+<link rel="stylesheet" type="text/css" href="/doc/current/global.css" />
+<link rel="stylesheet" type="text/css" href="/doc/current/article.css" />
+<script src="/doc/current/scripts/rootView.js"></script>
+<script src="/doc/current/scripts/directoryView.js"></script>
+<script src="/doc/current/scripts/articleView.js"></script>
+
+</head>
+<body>
+<div id="MVC-ViewContainer"></div>
+<script lang="javascript">
+{
+  const mvcModel = {
+  "path": [
+    "vlppregex",
+    "extended-tokens"
+  ]
+};
+  const mvcViews = [
+  {
+    "targetObject": "MVC-ViewContainer",
+    "viewName": "Gaclib-RootView"
+  },
+  {
+    "targetObject": "rootViewContainer",
+    "viewName": "Gaclib-DirectoryView"
+  },
+  {
+    "targetObject": "directoryViewContainer",
+    "viewName": "Gaclib-ArticleView"
+  }
+];
+  const hrefPrefix = "/doc/current";
+  const directoryInfo = {
+  "subNodes": [
+    {
+      "icon": "-",
+      "name": "Vlpp Regex",
+      "selected": false,
+      "path": [
+        "vlppregex",
+        "home"
+      ],
+      "subNodes": [
+        {
+          "icon": " ",
+          "name": "Extended Lexer Tokens",
+          "selected": true,
+          "path": [
+            "vlppregex",
+            "extended-tokens"
+          ]
+        },
+        {
+          "icon": " ",
+          "name": "Breaking changes from 1.0",
+          "selected": false,
+          "path": [
+            "vlppregex",
+            "upgrade"
+          ]
+        },
+        {
+          "icon": "+",
+          "name": "References",
+          "selected": false,
+          "path": [
+            "vlppregex",
+            "ref"
+          ]
+        }
+      ]
+    }
+  ]
+};
+  const article = {
+  "index": false,
+  "numberBeforeTitle": false,
+  "topic": {
+    "kind": "Topic",
+    "title": "Extended Lexer Tokens",
+    "content": [
+      {
+        "kind": "Paragraph",
+        "content": [
+          {
+            "kind": "Text",
+            "text": "\n            Use an extended token to read a block comment or a tagged raw string as one token, even across line breaks.\n            Give "
+          },
+          {
+            "kind": "Name",
+            "text": "RegexLexer"
+          },
+          {
+            "kind": "Text",
+            "text": " an ordered list of "
+          },
+          {
+            "kind": "Name",
+            "text": "RegexTokenDefinition"
+          },
+          {
+            "kind": "Text",
+            "text": " values.\n            The first field is the opening regular expression. The second is a replacer expression that produces the literal closing delimiter.\n            Leave the second field empty for an ordinary token such as a number.\n        "
+          }
+        ]
+      },
+      {
+        "kind": "Paragraph",
+        "content": [
+          {
+            "kind": "Text",
+            "text": "\n            This lexer keeps raw strings and numbers and filters out block comments.\n            "
+          },
+          {
+            "kind": "Program",
+            "code": "using namespace vl;\nusing namespace vl::collections;\nusing namespace vl::regex;\n\nList<RegexTokenDefinition> rules;\nrules.Add({ L\"R\\\"(?[^(]*)/(\", L\"/)(<$0>)\\\"\" });\nrules.Add({ L\"///*\", L\"/*//\" });\nrules.Add({ L\"/d+\", L\"\" });\nRegexLexer lexer(rules);\n\nWString input = L\"R\\\"tag(a)other\\\"b)tag\\\"/*skip*/7\";\nList<RegexToken> tokens;\nlexer.Parse(input).ReadToEnd(tokens, [](vint id) { return id == 1; });",
+            "language": "C++"
+          }
+        ]
+      },
+      {
+        "kind": "Paragraph",
+        "content": [
+          {
+            "kind": "Text",
+            "text": "\n            The first rule captures the tag between "
+          },
+          {
+            "kind": "Name",
+            "text": "R\""
+          },
+          {
+            "kind": "Text",
+            "text": " and "
+          },
+          {
+            "kind": "Name",
+            "text": "("
+          },
+          {
+            "kind": "Text",
+            "text": ".\n            In the replacer, "
+          },
+          {
+            "kind": "Name",
+            "text": "/)"
+          },
+          {
+            "kind": "Text",
+            "text": " emits a literal closing parenthesis and "
+          },
+          {
+            "kind": "Name",
+            "text": "(<$0>)"
+          },
+          {
+            "kind": "Text",
+            "text": " copies the first anonymous capture.\n            For the tag "
+          },
+          {
+            "kind": "Name",
+            "text": "tag"
+          },
+          {
+            "kind": "Text",
+            "text": ", the lexer searches for "
+          },
+          {
+            "kind": "Name",
+            "text": ")tag\""
+          },
+          {
+            "kind": "Text",
+            "text": ", so "
+          },
+          {
+            "kind": "Name",
+            "text": ")other\""
+          },
+          {
+            "kind": "Text",
+            "text": " stays inside the string.\n            The comment rule always closes at "
+          },
+          {
+            "kind": "Name",
+            "text": "*/"
+          },
+          {
+            "kind": "Text",
+            "text": ". The predicate skips its token ID, leaving "
+          },
+          {
+            "kind": "Name",
+            "text": "R\"tag(a)other\"b)tag\""
+          },
+          {
+            "kind": "Text",
+            "text": " and "
+          },
+          {
+            "kind": "Name",
+            "text": "7"
+          },
+          {
+            "kind": "Text",
+            "text": " in the list.\n        "
+          }
+        ]
+      },
+      {
+        "kind": "Paragraph",
+        "content": [
+          {
+            "kind": "Text",
+            "text": "\n            The longest matching opener wins. Equal lengths go to the earliest rule in the list.\n            The token includes the opener, the body and the first occurrence of the closing delimiter after the opener.\n            If the delimiter is missing, "
+          },
+          {
+            "kind": "Name",
+            "text": "Parse"
+          },
+          {
+            "kind": "Text",
+            "text": " reports an unrecognized token at the opener.\n        "
+          }
+        ]
+      },
+      {
+        "kind": "Paragraph",
+        "content": [
+          {
+            "kind": "Text",
+            "text": "\n            When writing a VlppParser2 lexer file, express the same rules with paired "
+          },
+          {
+            "kind": "Name",
+            "text": "begin"
+          },
+          {
+            "kind": "Text",
+            "text": " and "
+          },
+          {
+            "kind": "Name",
+            "text": "end"
+          },
+          {
+            "kind": "Text",
+            "text": " declarations.\n            See "
+          },
+          {
+            "kind": "PageLink",
+            "href": "/vlppparser2/lexer.html#Extended-Tokens",
+            "content": [
+              {
+                "kind": "Text",
+                "text": "Lexer Definition"
+              }
+            ]
+          },
+          {
+            "kind": "Text",
+            "text": ".\n        "
+          }
+        ]
+      }
+    ]
+  }
+};
+  window["MVC-Resources.mvcModel"] = mvcModel;
+  window["MVC-Resources.mvcViews"] = mvcViews;
+  window["MVC-Resources.hrefPrefix"] = hrefPrefix;
+  window["MVC-Resources.directoryInfo"] = directoryInfo;
+  window["MVC-Resources.article"] = article;
+  for (const view of mvcViews) {
+    window[view.viewName].renderView(mvcModel, document.getElementById(view.targetObject));
+  }
+  const renderedScriptTags = document.getElementById("MVC-ViewContainer").getElementsByTagName("script");
+  for (const scriptTag of renderedScriptTags) {
+    eval(
+      "(function(){" + scriptTag.innerHTML + "})()"
+    );
+  }
+}
+</script>
+</body>
+</html>

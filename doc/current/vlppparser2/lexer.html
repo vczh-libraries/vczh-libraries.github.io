@@ -108,7 +108,7 @@
         "content": [
           {
             "kind": "Text",
-            "text": "\n            An lexer definition consists of multiple tokens.\n            Names of non-discarded tokens can be used in syntax definitions.\n        "
+            "text": "\n            A lexer definition gives each token a name and a pattern.\n            Use the name of a retained token in a syntax rule.\n        "
           }
         ]
       },
@@ -117,20 +117,15 @@
         "content": [
           {
             "kind": "Text",
-            "text": "\n            Single line comments are allowed using "
+            "text": "\n            Start a comment line with "
           },
           {
-            "kind": "Strong",
-            "content": [
-              {
-                "kind": "Text",
-                "text": "//"
-              }
-            ]
+            "kind": "Name",
+            "text": "//"
           },
           {
             "kind": "Text",
-            "text": ".\n        "
+            "text": " in the first column.\n        "
           }
         ]
       },
@@ -148,33 +143,7 @@
           },
           {
             "kind": "Text",
-            "text": "\n            Spaces are allowed before "
-          },
-          {
-            "kind": "Strong",
-            "content": [
-              {
-                "kind": "Text",
-                "text": "\":\""
-              }
-            ]
-          },
-          {
-            "kind": "Text",
-            "text": " but not after, everything after "
-          },
-          {
-            "kind": "Strong",
-            "content": [
-              {
-                "kind": "Text",
-                "text": "\":\""
-              }
-            ]
-          },
-          {
-            "kind": "Text",
-            "text": " in this line is considered the regular expression to define the token.\n        "
+            "text": "\n            You can align declarations with spaces before the colon. Everything after the colon belongs to the expression, including spaces.\n        "
           }
         ]
       },
@@ -246,6 +215,193 @@
           {
             "kind": "Text",
             "text": " is needed here.\n        "
+          }
+        ]
+      },
+      {
+        "kind": "Topic",
+        "title": "Extended Tokens",
+        "content": [
+          {
+            "kind": "Paragraph",
+            "content": [
+              {
+                "kind": "Text",
+                "text": "\n                Use an extended token for a tagged string or a block comment whose body can span lines.\n                Write one "
+              },
+              {
+                "kind": "Name",
+                "text": "begin NAME:REGEX"
+              },
+              {
+                "kind": "Text",
+                "text": " and one "
+              },
+              {
+                "kind": "Name",
+                "text": "end NAME:REPLACER"
+              },
+              {
+                "kind": "Text",
+                "text": " on separate lines.\n                The two lines share a unique token name and may appear in either order, even with other declarations between them.\n                Put "
+              },
+              {
+                "kind": "Name",
+                "text": "discard"
+              },
+              {
+                "kind": "Text",
+                "text": " on both lines to skip the whole token.\n            "
+              }
+            ]
+          },
+          {
+            "kind": "Paragraph",
+            "content": [
+              {
+                "kind": "Text",
+                "text": "\n                These rules keep raw strings and skip block comments.\n                "
+              },
+              {
+                "kind": "Program",
+                "code": "begin STRING:R\"(?[^(]*)/(\nend STRING:/)(<$0>)\"\ndiscard begin COMMENT:///*\ndiscard end COMMENT:/*//",
+                "language": "Lexer"
+              }
+            ]
+          },
+          {
+            "kind": "Paragraph",
+            "content": [
+              {
+                "kind": "Text",
+                "text": "\n                The "
+              },
+              {
+                "kind": "Name",
+                "text": "STRING"
+              },
+              {
+                "kind": "Text",
+                "text": " opener captures the tag between "
+              },
+              {
+                "kind": "Name",
+                "text": "R\""
+              },
+              {
+                "kind": "Text",
+                "text": " and "
+              },
+              {
+                "kind": "Name",
+                "text": "("
+              },
+              {
+                "kind": "Text",
+                "text": ".\n                The ending copies it with "
+              },
+              {
+                "kind": "Name",
+                "text": "(<$0>)"
+              },
+              {
+                "kind": "Text",
+                "text": ", so "
+              },
+              {
+                "kind": "Name",
+                "text": "R\"tag("
+              },
+              {
+                "kind": "Text",
+                "text": " closes at the first literal "
+              },
+              {
+                "kind": "Name",
+                "text": ")tag\""
+              },
+              {
+                "kind": "Text",
+                "text": ".\n                An empty tag gives the closing delimiter "
+              },
+              {
+                "kind": "Name",
+                "text": ")\""
+              },
+              {
+                "kind": "Text",
+                "text": ".\n                The "
+              },
+              {
+                "kind": "Name",
+                "text": "COMMENT"
+              },
+              {
+                "kind": "Text",
+                "text": " pair skips from "
+              },
+              {
+                "kind": "Name",
+                "text": "/*"
+              },
+              {
+                "kind": "Text",
+                "text": " through the first "
+              },
+              {
+                "kind": "Name",
+                "text": "*/"
+              },
+              {
+                "kind": "Text",
+                "text": ".\n                If the closing delimiter is missing, the lexer reports an unrecognized token at the opener.\n            "
+              }
+            ]
+          },
+          {
+            "kind": "Paragraph",
+            "content": [
+              {
+                "kind": "Text",
+                "text": "\n                Use "
+              },
+              {
+                "kind": "Name",
+                "text": "STRING:value"
+              },
+              {
+                "kind": "Text",
+                "text": " in a syntax rule to store the whole token, including both delimiters, in a token field.\n                See the "
+              },
+              {
+                "kind": "PageLink",
+                "href": "/vlppparser2/syntax.html#Calculator-Example",
+                "content": [
+                  {
+                    "kind": "Text",
+                    "text": "calculator grammar"
+                  }
+                ]
+              },
+              {
+                "kind": "Text",
+                "text": " and the "
+              },
+              {
+                "kind": "PageLink",
+                "href": "/vlppregex/extended-tokens.html",
+                "content": [
+                  {
+                    "kind": "Text",
+                    "text": "VlppRegex delimiter rules"
+                  }
+                ]
+              },
+              {
+                "kind": "Text",
+                "text": ".\n            "
+              }
+            ]
           }
         ]
       }
