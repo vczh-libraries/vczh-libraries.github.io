@@ -108,46 +108,48 @@
         "content": [
           {
             "kind": "Text",
-            "text": "\n            An AST definition consists of multiple "
+            "text": "\n            An AST definition file declares enums and classes. A declaration is private to its file by default.\n            Use "
           },
           {
-            "kind": "Strong",
-            "content": [
-              {
-                "kind": "Text",
-                "text": "Enum"
-              }
-            ]
+            "kind": "Name",
+            "text": "@public"
           },
           {
             "kind": "Text",
-            "text": " and "
+            "text": " to make an enum or class visible to other AST files in the same group.\n            A public class can also serve as a base throughout that group.\n        "
+          }
+        ]
+      },
+      {
+        "kind": "Paragraph",
+        "content": [
+          {
+            "kind": "Text",
+            "text": "\n            To restrict direct inheritance to the file that declares a public class, write "
           },
           {
-            "kind": "Strong",
-            "content": [
-              {
-                "kind": "Text",
-                "text": "Class"
-              }
-            ]
+            "kind": "Name",
+            "text": "@public @sealed"
           },
           {
             "kind": "Text",
-            "text": ".\n            A "
+            "text": ".\n            Other files in the group can still use the class as a field type or an array element.\n            Class modifiers follow the order "
           },
           {
-            "kind": "Strong",
-            "content": [
-              {
-                "kind": "Text",
-                "text": "@public"
-              }
-            ]
+            "kind": "Name",
+            "text": "[@public [@sealed]] [@ambiguous]"
           },
           {
             "kind": "Text",
-            "text": " can be used before any type definition to make it visible from another AST definition file.\n        "
+            "text": ". Enums accept only the optional "
+          },
+          {
+            "kind": "Name",
+            "text": "@public"
+          },
+          {
+            "kind": "Text",
+            "text": " modifier.\n        "
           }
         ]
       },
@@ -182,7 +184,7 @@
             "content": [
               {
                 "kind": "Program",
-                "code": "enum Season\n{\n    Spring,\n    Summer,\n    Autumn,\n    Winter,\n}",
+                "code": "// Nodes.txt\nenum Season\n{\n    Spring,\n    Summer,\n    Autumn,\n    Winter,\n}",
                 "language": "AST"
               }
             ]
@@ -198,7 +200,7 @@
             "content": [
               {
                 "kind": "Program",
-                "code": "class Base\n{\n    var name : token;\n}\n\nclass Derived : Base\n{\n    var season : Season;\n    var baseArray : Base[];\n}",
+                "code": "// Nodes.txt\n@public @sealed class Base\n{\n    var name : token;\n}\n\nclass Derived : Base\n{\n    var season : Season;\n}\n\n// Model.txt (same AST group)\nclass Model\n{\n    var root : Base;\n    var baseArray : Base[];\n}",
                 "language": "AST"
               }
             ]
@@ -207,8 +209,68 @@
             "kind": "Paragraph",
             "content": [
               {
+                "kind": "Name",
+                "text": "Derived"
+              },
+              {
                 "kind": "Text",
-                "text": "\n                Inheriting between classes works as other programming languages.\n            "
+                "text": " can inherit from "
+              },
+              {
+                "kind": "Name",
+                "text": "Base"
+              },
+              {
+                "kind": "Text",
+                "text": " because both are declared in "
+              },
+              {
+                "kind": "Name",
+                "text": "Nodes.txt"
+              },
+              {
+                "kind": "Text",
+                "text": ".\n                In "
+              },
+              {
+                "kind": "Name",
+                "text": "Model.txt"
+              },
+              {
+                "kind": "Text",
+                "text": ", the fields can use "
+              },
+              {
+                "kind": "Name",
+                "text": "Base"
+              },
+              {
+                "kind": "Text",
+                "text": " and "
+              },
+              {
+                "kind": "Name",
+                "text": "Base[]"
+              },
+              {
+                "kind": "Text",
+                "text": ".\n                Declaring "
+              },
+              {
+                "kind": "Name",
+                "text": "class Model : Base"
+              },
+              {
+                "kind": "Text",
+                "text": " there would report "
+              },
+              {
+                "kind": "Name",
+                "text": "BaseClassIsSealed"
+              },
+              {
+                "kind": "Text",
+                "text": ".\n            "
               }
             ]
           },
