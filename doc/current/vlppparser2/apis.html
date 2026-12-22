@@ -104,715 +104,336 @@
     "title": "Generated APIs",
     "content": [
       {
-        "kind": "Paragraph",
+        "kind": "Topic",
+        "title": "Parsing a rule",
         "content": [
           {
-            "kind": "Text",
-            "text": "\n            If you enable everything (by default) in "
-          },
-          {
-            "kind": "Strong",
+            "kind": "Paragraph",
             "content": [
               {
                 "kind": "Text",
-                "text": "Parser.xml"
-              }
-            ]
-          },
-          {
-            "kind": "Text",
-            "text": ",\n            AST will generates following APIs for creating and accessing AST types:\n            "
-          },
-          {
-            "kind": "List",
-            "ordered": false,
-            "items": [
+                "text": "\n                Mark a "
+              },
               {
-                "kind": "ContentListItem",
+                "kind": "PageLink",
+                "href": "/vlppparser2/syntax.html",
                 "content": [
                   {
                     "kind": "Text",
-                    "text": "For any "
-                  },
-                  {
-                    "kind": "Strong",
-                    "content": [
-                      {
-                        "kind": "Text",
-                        "text": "ClassType"
-                      }
-                    ]
-                  },
-                  {
-                    "kind": "Text",
-                    "text": " there is a "
-                  },
-                  {
-                    "kind": "Strong",
-                    "content": [
-                      {
-                        "kind": "Text",
-                        "text": "MakeClassType"
-                      }
-                    ]
-                  },
-                  {
-                    "kind": "Text",
-                    "text": " class, call its default constructor and you can create the whole AST tree with this fluent interface. After all fields are prepared the created object can be obtained by static_cast<Ptr<ClassType>>."
+                    "text": "syntax rule"
                   }
                 ]
               },
-              {
-                "kind": "ContentListItem",
-                "content": [
-                  {
-                    "kind": "Text",
-                    "text": "Each base class has a "
-                  },
-                  {
-                    "kind": "Strong",
-                    "content": [
-                      {
-                        "kind": "Text",
-                        "text": "ClassType::IVisitor"
-                      }
-                    ]
-                  },
-                  {
-                    "kind": "Text",
-                    "text": " interface and a "
-                  },
-                  {
-                    "kind": "Strong",
-                    "content": [
-                      {
-                        "kind": "Text",
-                        "text": "Accept"
-                      }
-                    ]
-                  },
-                  {
-                    "kind": "Text",
-                    "text": " function. The "
-                  },
-                  {
-                    "kind": "Strong",
-                    "content": [
-                      {
-                        "kind": "Text",
-                        "text": "Accept"
-                      }
-                    ]
-                  },
-                  {
-                    "kind": "Text",
-                    "text": " function accepts an implementation of the "
-                  },
-                  {
-                    "kind": "Strong",
-                    "content": [
-                      {
-                        "kind": "Text",
-                        "text": "IVisitor"
-                      }
-                    ]
-                  },
-                  {
-                    "kind": "Text",
-                    "text": " interface, and one member in "
-                  },
-                  {
-                    "kind": "Strong",
-                    "content": [
-                      {
-                        "kind": "Text",
-                        "text": "IVisitor"
-                      }
-                    ]
-                  },
-                  {
-                    "kind": "Text",
-                    "text": " will be called according to the actual type of "
-                  },
-                  {
-                    "kind": "Strong",
-                    "content": [
-                      {
-                        "kind": "Text",
-                        "text": "Accept"
-                      }
-                    ]
-                  },
-                  {
-                    "kind": "Text",
-                    "text": "'s \"this argument\"."
-                  }
-                ]
-              },
-              {
-                "kind": "ContentListItem",
-                "content": [
-                  {
-                    "kind": "Strong",
-                    "content": [
-                      {
-                        "kind": "Text",
-                        "text": "your::namespaces::empty_visitor::ClassTypeVisitor"
-                      }
-                    ]
-                  },
-                  {
-                    "kind": "Text",
-                    "text": " for each "
-                  },
-                  {
-                    "kind": "Strong",
-                    "content": [
-                      {
-                        "kind": "Text",
-                        "text": "ClassType::IVisitor"
-                      }
-                    ]
-                  },
-                  {
-                    "kind": "Text",
-                    "text": ". It has all members implemented doing nothing. You can use this class to implement your own algorithm when only a few types need to be handled."
-                  }
-                ]
-              },
-              {
-                "kind": "ContentListItem",
-                "content": [
-                  {
-                    "kind": "Strong",
-                    "content": [
-                      {
-                        "kind": "Text",
-                        "text": "your::namespaces::copy_visitor::AstVisitor"
-                      }
-                    ]
-                  },
-                  {
-                    "kind": "Text",
-                    "text": ". "
-                  },
-                  {
-                    "kind": "Strong",
-                    "content": [
-                      {
-                        "kind": "Text",
-                        "text": "Ast"
-                      }
-                    ]
-                  },
-                  {
-                    "kind": "Text",
-                    "text": " here is the AST group's name. This visitor implements all "
-                  },
-                  {
-                    "kind": "Strong",
-                    "content": [
-                      {
-                        "kind": "Text",
-                        "text": "IVisitor"
-                      }
-                    ]
-                  },
-                  {
-                    "kind": "Text",
-                    "text": " interfaces in one class. After passing it to "
-                  },
-                  {
-                    "kind": "Strong",
-                    "content": [
-                      {
-                        "kind": "Text",
-                        "text": "Accept"
-                      }
-                    ]
-                  },
-                  {
-                    "kind": "Text",
-                    "text": ", its "
-                  },
-                  {
-                    "kind": "Strong",
-                    "content": [
-                      {
-                        "kind": "Text",
-                        "text": "result"
-                      }
-                    ]
-                  },
-                  {
-                    "kind": "Text",
-                    "text": " field has a copy of the whole AST tree."
-                  }
-                ]
-              },
-              {
-                "kind": "ContentListItem",
-                "content": [
-                  {
-                    "kind": "Strong",
-                    "content": [
-                      {
-                        "kind": "Text",
-                        "text": "your::namespaces::json_visitor::AstVisitor"
-                      }
-                    ]
-                  },
-                  {
-                    "kind": "Text",
-                    "text": ". "
-                  },
-                  {
-                    "kind": "Strong",
-                    "content": [
-                      {
-                        "kind": "Text",
-                        "text": "Ast"
-                      }
-                    ]
-                  },
-                  {
-                    "kind": "Text",
-                    "text": " here is the AST group's name. This visitor implements all "
-                  },
-                  {
-                    "kind": "Strong",
-                    "content": [
-                      {
-                        "kind": "Text",
-                        "text": "IVisitor"
-                      }
-                    ]
-                  },
-                  {
-                    "kind": "Text",
-                    "text": " interfaces in one class. After passing it to "
-                  },
-                  {
-                    "kind": "Strong",
-                    "content": [
-                      {
-                        "kind": "Text",
-                        "text": "Accept"
-                      }
-                    ]
-                  },
-                  {
-                    "kind": "Text",
-                    "text": ", its "
-                  },
-                  {
-                    "kind": "Strong",
-                    "content": [
-                      {
-                        "kind": "Text",
-                        "text": "result"
-                      }
-                    ]
-                  },
-                  {
-                    "kind": "Text",
-                    "text": " field has a serialized JSON document. The JSON document also follows the design of AST."
-                  }
-                ]
-              },
-              {
-                "kind": "ContentListItem",
-                "content": [
-                  {
-                    "kind": "Strong",
-                    "content": [
-                      {
-                        "kind": "Text",
-                        "text": "your::namespaces::json_reader::AstVisitor"
-                      }
-                    ]
-                  },
-                  {
-                    "kind": "Text",
-                    "text": ". "
-                  },
-                  {
-                    "kind": "Strong",
-                    "content": [
-                      {
-                        "kind": "Text",
-                        "text": "Ast"
-                      }
-                    ]
-                  },
-                  {
-                    "kind": "Text",
-                    "text": " here is the AST group's name. Call "
-                  },
-                  {
-                    "kind": "Strong",
-                    "content": [
-                      {
-                        "kind": "Text",
-                        "text": "ReadJson(vl::glr::json::JsonObject*)"
-                      }
-                    ]
-                  },
-                  {
-                    "kind": "Text",
-                    "text": " to reconstruct a "
-                  },
-                  {
-                    "kind": "Strong",
-                    "content": [
-                      {
-                        "kind": "Text",
-                        "text": "Ptr<ParsingAstBase>"
-                      }
-                    ]
-                  },
-                  {
-                    "kind": "Text",
-                    "text": " from compact, range-free JSON emitted by the matching "
-                  },
-                  {
-                    "kind": "Strong",
-                    "content": [
-                      {
-                        "kind": "Text",
-                        "text": "json_visitor"
-                      }
-                    ]
-                  },
-                  {
-                    "kind": "Text",
-                    "text": ". The required string "
-                  },
-                  {
-                    "kind": "Strong",
-                    "content": [
-                      {
-                        "kind": "Text",
-                        "text": "$ast"
-                      }
-                    ]
-                  },
-                  {
-                    "kind": "Text",
-                    "text": " chooses the concrete generated class. Missing ordinary fields keep deterministic defaults; malformed fields, values, or nested AST types throw "
-                  },
-                  {
-                    "kind": "Strong",
-                    "content": [
-                      {
-                        "kind": "Text",
-                        "text": "vl::Exception"
-                      }
-                    ]
-                  },
-                  {
-                    "kind": "Text",
-                    "text": "."
-                  }
-                ]
-              },
-              {
-                "kind": "ContentListItem",
-                "content": [
-                  {
-                    "kind": "Strong",
-                    "content": [
-                      {
-                        "kind": "Text",
-                        "text": "your::namespaces::traverse_visitor::AstVisitor"
-                      }
-                    ]
-                  },
-                  {
-                    "kind": "Text",
-                    "text": ". "
-                  },
-                  {
-                    "kind": "Strong",
-                    "content": [
-                      {
-                        "kind": "Text",
-                        "text": "Ast"
-                      }
-                    ]
-                  },
-                  {
-                    "kind": "Text",
-                    "text": " here is the AST group's name. This visitor implements all "
-                  },
-                  {
-                    "kind": "Strong",
-                    "content": [
-                      {
-                        "kind": "Text",
-                        "text": "IVisitor"
-                      }
-                    ]
-                  },
-                  {
-                    "kind": "Text",
-                    "text": " interfaces in one class. After passing it to "
-                  },
-                  {
-                    "kind": "Strong",
-                    "content": [
-                      {
-                        "kind": "Text",
-                        "text": "Accept"
-                      }
-                    ]
-                  },
-                  {
-                    "kind": "Text",
-                    "text": ", every object in the AST tree will calls a "
-                  },
-                  {
-                    "kind": "Strong",
-                    "content": [
-                      {
-                        "kind": "Text",
-                        "text": "Traverse"
-                      }
-                    ]
-                  },
-                  {
-                    "kind": "Text",
-                    "text": " function from the top base type "
-                  },
-                  {
-                    "kind": "Strong",
-                    "content": [
-                      {
-                        "kind": "Text",
-                        "text": "ParsingAstBase"
-                      }
-                    ]
-                  },
-                  {
-                    "kind": "Text",
-                    "text": " all the way to its actual type  in order, and "
-                  },
-                  {
-                    "kind": "Strong",
-                    "content": [
-                      {
-                        "kind": "Text",
-                        "text": "Finishing"
-                      }
-                    ]
-                  },
-                  {
-                    "kind": "Text",
-                    "text": " when all members of an AST object are traversed, from its actual type all the way to the top base type "
-                  },
-                  {
-                    "kind": "Strong",
-                    "content": [
-                      {
-                        "kind": "Text",
-                        "text": "ParsingAstBase"
-                      }
-                    ]
-                  },
-                  {
-                    "kind": "Text",
-                    "text": ". There is also a "
-                  },
-                  {
-                    "kind": "Strong",
-                    "content": [
-                      {
-                        "kind": "Text",
-                        "text": "Traverse"
-                      }
-                    ]
-                  },
-                  {
-                    "kind": "Text",
-                    "text": " function for "
-                  },
-                  {
-                    "kind": "Strong",
-                    "content": [
-                      {
-                        "kind": "Text",
-                        "text": "ParsingToken"
-                      }
-                    ]
-                  },
-                  {
-                    "kind": "Text",
-                    "text": "."
-                  }
-                ]
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "kind": "Paragraph",
-        "content": [
-          {
-            "kind": "Text",
-            "text": "\n            For any "
-          },
-          {
-            "kind": "Strong",
-            "content": [
               {
                 "kind": "Text",
-                "text": "RuleName"
-              }
-            ]
-          },
-          {
-            "kind": "Text",
-            "text": " decorated with a "
-          },
-          {
-            "kind": "Strong",
-            "content": [
+                "text": " with "
+              },
               {
-                "kind": "Text",
+                "kind": "Name",
                 "text": "@parser"
-              }
-            ]
-          },
-          {
-            "kind": "Text",
-            "text": ", a "
-          },
-          {
-            "kind": "Strong",
-            "content": [
+              },
               {
                 "kind": "Text",
-                "text": "ParseRuleName"
-              }
-            ]
-          },
-          {
-            "kind": "Text",
-            "text": " function is generated in the "
-          },
-          {
-            "kind": "Strong",
-            "content": [
+                "text": " to generate a parsing function.\n                For example, "
+              },
+              {
+                "kind": "Name",
+                "text": "@parser JRoot"
+              },
               {
                 "kind": "Text",
-                "text": "your::namespaces::Parser"
-              }
-            ]
-          },
-          {
-            "kind": "Text",
-            "text": " class. Here "
-          },
-          {
-            "kind": "Strong",
-            "content": [
+                "text": " gives you "
+              },
+              {
+                "kind": "Name",
+                "text": "parser.ParseJRoot(input)"
+              },
               {
                 "kind": "Text",
-                "text": "Parser"
-              }
-            ]
-          },
-          {
-            "kind": "Text",
-            "text": " is the name of the parser defined in "
-          },
-          {
-            "kind": "Strong",
-            "content": [
+                "text": ".\n                Pass a string or a list of tokens to get the root of the syntax tree.\n                Use the parser's "
+              },
               {
-                "kind": "Text",
-                "text": "Parser.xml"
-              }
-            ]
-          },
-          {
-            "kind": "Text",
-            "text": ".\n            You can either put a string or a List<RegexToken> to this function.\n            It returns an AST tree when succeeded,\n            otherwise it triggers the "
-          },
-          {
-            "kind": "Strong",
-            "content": [
-              {
-                "kind": "Text",
+                "kind": "Name",
                 "text": "OnError"
+              },
+              {
+                "kind": "Text",
+                "text": " event to handle errors.\n            "
               }
             ]
-          },
-          {
-            "kind": "Text",
-            "text": " event.\n            In this event, you can choose to stop the parse function to throw an exception,\n            and it will just returns null.\n        "
           }
         ]
       },
       {
-        "kind": "Paragraph",
+        "kind": "Topic",
+        "title": "Raw and processed tokens",
         "content": [
           {
-            "kind": "Text",
-            "text": "\n            For the predefined XML parser,\n            you are not recommended to call the "
-          },
-          {
-            "kind": "Strong",
+            "kind": "Paragraph",
             "content": [
               {
                 "kind": "Text",
-                "text": "Parser"
-              }
-            ]
-          },
-          {
-            "kind": "Text",
-            "text": " class directly,\n            because some post processing is required to fix the AST tree.\n            Instead pass this "
-          },
-          {
-            "kind": "Strong",
-            "content": [
+                "text": "\n                Use "
+              },
+              {
+                "kind": "Name",
+                "text": "JsonParse"
+              },
               {
                 "kind": "Text",
-                "text": "Parser"
-              }
-            ]
-          },
-          {
-            "kind": "Text",
-            "text": " class to "
-          },
-          {
-            "kind": "Strong",
-            "content": [
+                "text": ", "
+              },
               {
-                "kind": "Text",
+                "kind": "Name",
                 "text": "XmlParseDocument"
+              },
+              {
+                "kind": "Text",
+                "text": " or "
+              },
+              {
+                "kind": "Name",
+                "text": "XmlParseElement"
+              },
+              {
+                "kind": "Text",
+                "text": " to get both the original text and the decoded value.\n                This JSON array contains one string. Read "
+              },
+              {
+                "kind": "Name",
+                "text": "content.value"
+              },
+              {
+                "kind": "Text",
+                "text": " for the letter "
+              },
+              {
+                "kind": "Name",
+                "text": "A"
+              },
+              {
+                "kind": "Text",
+                "text": " or "
+              },
+              {
+                "kind": "Name",
+                "text": "contentRaw.value"
+              },
+              {
+                "kind": "Text",
+                "text": " for its exact spelling in the input.\n                "
+              },
+              {
+                "kind": "Program",
+                "code": "using namespace vl::glr::json;\n\nParser parser;\nauto array = JsonParse(LR\"([\"\\u0041\"])\", parser).Cast<JsonArray>();\nauto text = array->items[0].Cast<JsonString>();\n\nauto value = text->content.value;    // A\nauto raw = text->contentRaw.value;   // \"\\u0041\"",
+                "language": "C++"
               }
             ]
           },
           {
-            "kind": "Text",
-            "text": " or "
-          },
-          {
-            "kind": "Strong",
+            "kind": "Paragraph",
             "content": [
               {
                 "kind": "Text",
-                "text": "XmlParseElement"
+                "text": "\n                To keep both forms in your own parser, declare an "
+              },
+              {
+                "kind": "PageLink",
+                "href": "/vlppparser2/ast.html#Escaping-token-fields",
+                "content": [
+                  {
+                    "kind": "Name",
+                    "text": "@escaping"
+                  },
+                  {
+                    "kind": "Text",
+                    "text": " token field"
+                  }
+                ]
+              },
+              {
+                "kind": "Text",
+                "text": ".\n            "
               }
             ]
-          },
+          }
+        ]
+      },
+      {
+        "kind": "Topic",
+        "title": "Building, visiting and copying nodes",
+        "content": [
           {
-            "kind": "Text",
-            "text": ".\n        "
+            "kind": "Paragraph",
+            "content": [
+              {
+                "kind": "Text",
+                "text": "\n                With the default settings in "
+              },
+              {
+                "kind": "Name",
+                "text": "Parser.xml"
+              },
+              {
+                "kind": "Text",
+                "text": ", you can use these helpers in your AST group's namespace.\n                These examples use "
+              },
+              {
+                "kind": "Name",
+                "text": "vl::glr::json"
+              },
+              {
+                "kind": "Text",
+                "text": ".\n                "
+              },
+              {
+                "kind": "List",
+                "ordered": false,
+                "items": [
+                  {
+                    "kind": "ContentListItem",
+                    "content": [
+                      {
+                        "kind": "Text",
+                        "text": "Use "
+                      },
+                      {
+                        "kind": "Name",
+                        "text": "builder::MakeString"
+                      },
+                      {
+                        "kind": "Text",
+                        "text": " to create a "
+                      },
+                      {
+                        "kind": "Name",
+                        "text": "JsonString"
+                      },
+                      {
+                        "kind": "Text",
+                        "text": " and set its content."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ContentListItem",
+                    "content": [
+                      {
+                        "kind": "Text",
+                        "text": "Call "
+                      },
+                      {
+                        "kind": "Name",
+                        "text": "Accept"
+                      },
+                      {
+                        "kind": "Text",
+                        "text": " with a "
+                      },
+                      {
+                        "kind": "Name",
+                        "text": "JsonNode::IVisitor"
+                      },
+                      {
+                        "kind": "Text",
+                        "text": " to visit a node. Derive from "
+                      },
+                      {
+                        "kind": "Name",
+                        "text": "empty_visitor::NodeVisitor"
+                      },
+                      {
+                        "kind": "Text",
+                        "text": " to handle just the node types you need."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ContentListItem",
+                    "content": [
+                      {
+                        "kind": "Text",
+                        "text": "Call "
+                      },
+                      {
+                        "kind": "Name",
+                        "text": "traverse_visitor::AstVisitor::InspectInto"
+                      },
+                      {
+                        "kind": "Text",
+                        "text": " to walk the tree. Override "
+                      },
+                      {
+                        "kind": "Name",
+                        "text": "Traverse"
+                      },
+                      {
+                        "kind": "Text",
+                        "text": " to work on a node before its children and "
+                      },
+                      {
+                        "kind": "Name",
+                        "text": "Finishing"
+                      },
+                      {
+                        "kind": "Text",
+                        "text": " to work on it afterward."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ContentListItem",
+                    "content": [
+                      {
+                        "kind": "Text",
+                        "text": "Use "
+                      },
+                      {
+                        "kind": "Name",
+                        "text": "copy_visitor::AstVisitor::CopyNode"
+                      },
+                      {
+                        "kind": "Text",
+                        "text": " to copy a tree with both forms of each token."
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "ContentListItem",
+                    "content": [
+                      {
+                        "kind": "Text",
+                        "text": "Use "
+                      },
+                      {
+                        "kind": "Name",
+                        "text": "json_visitor::AstVisitor::Print"
+                      },
+                      {
+                        "kind": "Text",
+                        "text": " to write the tree as JSON. Keep "
+                      },
+                      {
+                        "kind": "Name",
+                        "text": "$ast"
+                      },
+                      {
+                        "kind": "Text",
+                        "text": " and turn off source ranges to read it back with "
+                      },
+                      {
+                        "kind": "Name",
+                        "text": "json_reader::AstVisitor::ReadJson"
+                      },
+                      {
+                        "kind": "Text",
+                        "text": "."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
           }
         ]
       }

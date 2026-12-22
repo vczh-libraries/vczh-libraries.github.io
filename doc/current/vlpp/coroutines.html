@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8"/>
+<title>Generating Sequences with Coroutines -- GPU Accelerated C++ User Interface (vczh)</title>
+<link rel="shortcut icon" href="/doc/current/favicon.ico" />
+<link rel="stylesheet" type="text/css" href="/doc/current/global.css" />
+<link rel="stylesheet" type="text/css" href="/doc/current/article.css" />
+<script src="/doc/current/scripts/rootView.js"></script>
+<script src="/doc/current/scripts/directoryView.js"></script>
+<script src="/doc/current/scripts/articleView.js"></script>
+
+</head>
+<body>
+<div id="MVC-ViewContainer"></div>
+<script lang="javascript">
+{
+  const mvcModel = {
+  "path": [
+    "vlpp",
+    "coroutines"
+  ]
+};
+  const mvcViews = [
+  {
+    "targetObject": "MVC-ViewContainer",
+    "viewName": "Gaclib-RootView"
+  },
+  {
+    "targetObject": "rootViewContainer",
+    "viewName": "Gaclib-DirectoryView"
+  },
+  {
+    "targetObject": "directoryViewContainer",
+    "viewName": "Gaclib-ArticleView"
+  }
+];
+  const hrefPrefix = "/doc/current";
+  const directoryInfo = {
+  "subNodes": [
+    {
+      "icon": "-",
+      "name": "Vlpp",
+      "selected": false,
+      "path": [
+        "vlpp",
+        "home"
+      ],
+      "subNodes": [
+        {
+          "icon": " ",
+          "name": "Generating Sequences with Coroutines",
+          "selected": true,
+          "path": [
+            "vlpp",
+            "coroutines"
+          ]
+        },
+        {
+          "icon": " ",
+          "name": "Breaking changes from 1.0",
+          "selected": false,
+          "path": [
+            "vlpp",
+            "upgrade"
+          ]
+        },
+        {
+          "icon": "+",
+          "name": "References",
+          "selected": false,
+          "path": [
+            "vlpp",
+            "ref"
+          ]
+        }
+      ]
+    }
+  ]
+};
+  const article = {
+  "index": false,
+  "numberBeforeTitle": false,
+  "topic": {
+    "kind": "Topic",
+    "title": "Generating Sequences with Coroutines",
+    "content": [
+      {
+        "kind": "Paragraph",
+        "content": [
+          {
+            "kind": "Text",
+            "text": "\n            In C++20, return "
+          },
+          {
+            "kind": "Name",
+            "text": "LazyList<T>"
+          },
+          {
+            "kind": "Text",
+            "text": " or "
+          },
+          {
+            "kind": "Name",
+            "text": "CoroutineEnumerable<T>"
+          },
+          {
+            "kind": "Text",
+            "text": " from a function\n            and use "
+          },
+          {
+            "kind": "Name",
+            "text": "co_yield"
+          },
+          {
+            "kind": "Text",
+            "text": " for each value. You can read either sequence with a "
+          },
+          {
+            "kind": "Name",
+            "text": "for"
+          },
+          {
+            "kind": "Text",
+            "text": " loop.\n        "
+          }
+        ]
+      },
+      {
+        "kind": "Paragraph",
+        "content": [
+          {
+            "kind": "Text",
+            "text": "\n            Here "
+          },
+          {
+            "kind": "Name",
+            "text": "CountTo"
+          },
+          {
+            "kind": "Text",
+            "text": " counts from 1 to "
+          },
+          {
+            "kind": "Name",
+            "text": "n"
+          },
+          {
+            "kind": "Text",
+            "text": " and "
+          },
+          {
+            "kind": "Name",
+            "text": "Squares"
+          },
+          {
+            "kind": "Text",
+            "text": " squares each number.\n            Use "
+          },
+          {
+            "kind": "Name",
+            "text": "Take(3)"
+          },
+          {
+            "kind": "Text",
+            "text": " to print just the first three squares.\n            "
+          },
+          {
+            "kind": "Program",
+            "code": "#include <Vlpp.h>\n#include <iostream>\n\nusing namespace vl;\nusing namespace vl::collections;\n\nCoroutineEnumerable<vint> CountTo(vint n)\n{\n    for (vint i = 1; i <= n; i++)\n    {\n        co_yield i;\n    }\n}\n\nLazyList<vint> Squares(vint n)\n{\n    for (auto i : CountTo(n))\n    {\n        co_yield i * i;\n    }\n}\n\nint main()\n{\n    for (auto square : Squares(5).Take(3))\n    {\n        std::cout << square << '\\n';\n    }\n}",
+            "language": "C++"
+          }
+        ]
+      },
+      {
+        "kind": "Paragraph",
+        "content": [
+          {
+            "kind": "Text",
+            "text": "\n            This prints "
+          },
+          {
+            "kind": "Name",
+            "text": "1"
+          },
+          {
+            "kind": "Text",
+            "text": ", "
+          },
+          {
+            "kind": "Name",
+            "text": "4"
+          },
+          {
+            "kind": "Text",
+            "text": " and "
+          },
+          {
+            "kind": "Name",
+            "text": "9"
+          },
+          {
+            "kind": "Text",
+            "text": " on separate lines.\n            To take the first three numbers from "
+          },
+          {
+            "kind": "Name",
+            "text": "CountTo"
+          },
+          {
+            "kind": "Text",
+            "text": " directly, use "
+          },
+          {
+            "kind": "Name",
+            "text": "From(CountTo(5)).Take(3)"
+          },
+          {
+            "kind": "Text",
+            "text": ".\n        "
+          }
+        ]
+      }
+    ]
+  }
+};
+  window["MVC-Resources.mvcModel"] = mvcModel;
+  window["MVC-Resources.mvcViews"] = mvcViews;
+  window["MVC-Resources.hrefPrefix"] = hrefPrefix;
+  window["MVC-Resources.directoryInfo"] = directoryInfo;
+  window["MVC-Resources.article"] = article;
+  for (const view of mvcViews) {
+    window[view.viewName].renderView(mvcModel, document.getElementById(view.targetObject));
+  }
+  const renderedScriptTags = document.getElementById("MVC-ViewContainer").getElementsByTagName("script");
+  for (const scriptTag of renderedScriptTags) {
+    eval(
+      "(function(){" + scriptTag.innerHTML + "})()"
+    );
+  }
+}
+</script>
+</body>
+</html>

@@ -358,50 +358,165 @@
             ]
           },
           {
-            "kind": "Paragraph",
+            "kind": "Topic",
+            "title": "Escaping token fields",
             "content": [
               {
-                "kind": "Text",
-                "text": "\n                A "
-              },
-              {
-                "kind": "Strong",
+                "kind": "Paragraph",
                 "content": [
                   {
                     "kind": "Text",
+                    "text": "\n                    Use "
+                  },
+                  {
+                    "kind": "Name",
+                    "text": "@escaping var field : token;"
+                  },
+                  {
+                    "kind": "Text",
+                    "text": " to keep the original text when you decode a token.\n                    For example, a JSON string can spell the letter "
+                  },
+                  {
+                    "kind": "Name",
+                    "text": "A"
+                  },
+                  {
+                    "kind": "Text",
+                    "text": " as "
+                  },
+                  {
+                    "kind": "Name",
+                    "text": "\"\\u0041\""
+                  },
+                  {
+                    "kind": "Text",
+                    "text": ".\n                    "
+                  },
+                  {
+                    "kind": "Program",
+                    "code": "class String\n{\n    @escaping var content : token;\n}",
+                    "language": "AST"
+                  }
+                ]
+              },
+              {
+                "kind": "Paragraph",
+                "content": [
+                  {
+                    "kind": "Text",
+                    "text": "\n                    Match the string with "
+                  },
+                  {
+                    "kind": "Name",
+                    "text": "STRING:content as String"
+                  },
+                  {
+                    "kind": "Text",
+                    "text": " as usual.\n                    The parser puts the original text, including the quotes, in "
+                  },
+                  {
+                    "kind": "Name",
+                    "text": "contentRaw.value"
+                  },
+                  {
+                    "kind": "Text",
+                    "text": " and leaves "
+                  },
+                  {
+                    "kind": "Name",
+                    "text": "content"
+                  },
+                  {
+                    "kind": "Text",
+                    "text": " empty.\n                    After parsing, copy "
+                  },
+                  {
+                    "kind": "Name",
+                    "text": "contentRaw"
+                  },
+                  {
+                    "kind": "Text",
+                    "text": " to "
+                  },
+                  {
+                    "kind": "Name",
+                    "text": "content"
+                  },
+                  {
+                    "kind": "Text",
+                    "text": " and set "
+                  },
+                  {
+                    "kind": "Name",
+                    "text": "content.value"
+                  },
+                  {
+                    "kind": "Text",
+                    "text": " to the decoded text.\n                "
+                  }
+                ]
+              },
+              {
+                "kind": "Paragraph",
+                "content": [
+                  {
+                    "kind": "Text",
+                    "text": "\n                    The built-in JSON and XML parsers can do this for you.\n                    See "
+                  },
+                  {
+                    "kind": "PageLink",
+                    "href": "/vlppparser2/apis.html#Raw-and-processed-tokens",
+                    "content": [
+                      {
+                        "kind": "Text",
+                        "text": "Raw and processed tokens"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Text",
+                    "text": " for a C++ example.\n                "
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "Topic",
+            "title": "Ambiguous classes",
+            "content": [
+              {
+                "kind": "Paragraph",
+                "content": [
+                  {
+                    "kind": "Text",
+                    "text": "\n                    Put "
+                  },
+                  {
+                    "kind": "Name",
                     "text": "@ambiguous"
-                  }
-                ]
-              },
-              {
-                "kind": "Text",
-                "text": " can be used before a class definition,\n                indicating that any syntax rule of exactly this type is allow to produce results with ambiguity.\n                The type of such rule is rewritten to "
-              },
-              {
-                "kind": "Strong",
-                "content": [
+                  },
                   {
                     "kind": "Text",
-                    "text": "ClassTypeToResolve"
-                  }
-                ]
-              },
-              {
-                "kind": "Text",
-                "text": ",\n                with a member "
-              },
-              {
-                "kind": "Strong",
-                "content": [
+                    "text": " before a class to allow a rule of that type to return several possible parses.\n                    Read the alternatives from "
+                  },
                   {
-                    "kind": "Text",
+                    "kind": "Name",
                     "text": "var candidates : ClassType[];"
+                  },
+                  {
+                    "kind": "Text",
+                    "text": " on "
+                  },
+                  {
+                    "kind": "Name",
+                    "text": "ClassTypeToResolve"
+                  },
+                  {
+                    "kind": "Text",
+                    "text": ".\n                    A rule that returns a subclass must explicitly use the ambiguous base type to allow multiple results.\n                "
                   }
                 ]
-              },
-              {
-                "kind": "Text",
-                "text": " to store all results that could be produced from the same input.\n                A rule of a sub type to an ambiguous type is not automatically allowed to be ambiguous,\n                but you can explicitly specific the type to make such rule use the ambiguous base type.\n            "
               }
             ]
           }
